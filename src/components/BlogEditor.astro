@@ -1,0 +1,222 @@
+---
+interface Props {
+  client?: 'load' | 'idle' | 'visible';
+}
+
+const { client = 'load' } = Astro.props;
+---
+
+<div id="blog-editor" class="space-y-6">
+  <!-- Stats Bar -->
+  <div class="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 rounded-xl">
+    <div class="flex gap-6">
+      <div class="flex items-center gap-2">
+        <svg class="h-5 w-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400">SEO Score</p>
+          <p class="text-lg font-bold text-green-600" id="seo-score">0%</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <svg class="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+        <div>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Words</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-white" id="word-count">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <svg class="h-4 w-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span class="text-sm font-medium">AI Assist</span>
+      </button>
+      <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+        </svg>
+        <span class="text-sm font-medium">Save Draft</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Title Input -->
+  <div>
+    <input
+      type="text"
+      id="post-title"
+      placeholder="Enter your blog post title..."
+      class="w-full text-4xl font-bold border-none outline-none bg-transparent placeholder:text-gray-300 dark:placeholder:text-gray-600 focus:ring-0 p-0"
+    />
+    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2" id="title-feedback">
+      0/60 characters
+    </p>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="flex flex-wrap items-center gap-1 p-2 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
+    <button data-format="bold" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Bold">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 4h8a4 4 0 014 4 4 4 0 01-4 4H6z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12h9a4 4 0 014 4 4 4 0 01-4 4H6z" />
+      </svg>
+    </button>
+    <button data-format="italic" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Italic">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20h4M8 8h8m-8 0L12 20m0-12l4 12" />
+      </svg>
+    </button>
+    <div class="w-px h-6 bg-gray-300 dark:bg-gray-700 mx-1"></div>
+    <button data-format="h1" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Heading 1">
+      <span class="text-sm font-bold">H1</span>
+    </button>
+    <button data-format="h2" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Heading 2">
+      <span class="text-sm font-bold">H2</span>
+    </button>
+    <div class="w-px h-6 bg-gray-300 dark:bg-gray-700 mx-1"></div>
+    <button data-format="ul" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Bullet List">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+    <button data-format="ol" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" title="Numbered List">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Editor -->
+  <div 
+    id="content-editor"
+    contenteditable="true"
+    class="min-h-[400px] w-full rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4 text-base prose prose-lg max-w-none dark:prose-invert focus:outline-none focus:ring-2 focus:ring-purple-500"
+    data-placeholder="Start writing your amazing content..."
+  ></div>
+
+  <!-- SEO Tips -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="p-4 rounded-lg bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-800">
+      <h3 class="font-semibold text-green-900 dark:text-green-100 mb-2">✓ Title Length</h3>
+      <p class="text-sm text-green-700 dark:text-green-300" id="title-tip">
+        Aim for 30-60 characters
+      </p>
+    </div>
+    <div class="p-4 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800">
+      <h3 class="font-semibold text-blue-900 dark:text-blue-100 mb-2">📝 Word Count</h3>
+      <p class="text-sm text-blue-700 dark:text-blue-300" id="word-tip">
+        Target: 1000+ words
+      </p>
+    </div>
+    <div class="p-4 rounded-lg bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-800">
+      <h3 class="font-semibold text-purple-900 dark:text-purple-100 mb-2">🎯 SEO Score</h3>
+      <p class="text-sm text-purple-700 dark:text-purple-300" id="seo-tip">
+        Keep improving!
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simple editor functionality
+  const editor = document.getElementById('content-editor');
+  const titleInput = document.getElementById('post-title');
+  const wordCountEl = document.getElementById('word-count');
+  const seoScoreEl = document.getElementById('seo-score');
+  const titleFeedback = document.getElementById('title-feedback');
+  const titleTip = document.getElementById('title-tip');
+  const wordTip = document.getElementById('word-tip');
+  const seoTip = document.getElementById('seo-tip');
+
+  // Placeholder handling
+  if (editor) {
+    editor.addEventListener('focus', () => {
+      if (editor.textContent.trim() === '') {
+        editor.textContent = '';
+      }
+    });
+
+    editor.addEventListener('blur', () => {
+      if (editor.textContent.trim() === '') {
+        editor.setAttribute('data-placeholder', 'Start writing your amazing content...');
+      }
+    });
+
+    editor.addEventListener('input', updateStats);
+  }
+
+  if (titleInput) {
+    titleInput.addEventListener('input', updateStats);
+  }
+
+  // Toolbar formatting
+  document.querySelectorAll('[data-format]').forEach(button => {
+    button.addEventListener('click', () => {
+      const format = button.getAttribute('data-format');
+      document.execCommand(format, false, null);
+      editor?.focus();
+    });
+  });
+
+  function updateStats() {
+    const title = titleInput?.value || '';
+    const content = editor?.textContent || '';
+    const wordCount = content.trim().split(/\s+/).filter(w => w.length > 0).length;
+
+    // Update word count
+    if (wordCountEl) wordCountEl.textContent = wordCount.toString();
+
+    // Update title feedback
+    if (titleFeedback) {
+      const optimal = title.length >= 30 && title.length <= 60;
+      titleFeedback.textContent = `${title.length}/60 characters ${optimal ? '✓ Optimal length' : ''}`;
+    }
+
+    // Calculate SEO score
+    let score = 0;
+    if (title.length >= 30 && title.length <= 60) score += 25;
+    if (content.length >= 300) score += 25;
+    if (wordCount >= 300) score += 25;
+    if (wordCount >= 1000) score += 25;
+
+    if (seoScoreEl) {
+      seoScoreEl.textContent = `${score}%`;
+      seoScoreEl.className = `text-lg font-bold ${
+        score >= 80 ? 'text-green-600' : score >= 50 ? 'text-yellow-600' : 'text-red-600'
+      }`;
+    }
+
+    // Update tips
+    if (titleTip) {
+      titleTip.textContent = title.length >= 30 && title.length <= 60 ? 'Perfect!' : 'Aim for 30-60 characters';
+    }
+    if (wordTip) {
+      wordTip.textContent = wordCount >= 1000 ? 'Excellent length!' : `${1000 - wordCount} words to go`;
+    }
+    if (seoTip) {
+      seoTip.textContent = score >= 80 ? 'Amazing!' : 'Keep improving!';
+    }
+  }
+
+  // Auto-save functionality (placeholder)
+  setInterval(() => {
+    const title = titleInput?.value;
+    const content = editor?.innerHTML;
+    if (title || content) {
+      console.log('Auto-saved:', { title, content });
+    }
+  }, 30000); // Auto-save every 30 seconds
+</script>
+
+<style>
+  #content-editor:empty:before {
+    content: attr(data-placeholder);
+    color: #9CA3AF;
+    pointer-events: none;
+  }
+</style>
