@@ -1,16 +1,23 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import BlogEditor from '../components/BlogEditor.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Blog Editor Pro - Create Amazing Content">
+  <div class="container mx-auto px-4 py-8">
+    <div class="mx-auto max-w-6xl">
+      <!-- Welcome Banner -->
+      <div class="mb-8 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 p-8 text-white shadow-xl">
+        <h2 class="text-3xl font-bold mb-2">Create Amazing Content</h2>
+        <p class="text-purple-100">
+          Use AI-powered tools to write, optimize, and publish SEO-friendly blog posts with Astro
+        </p>
+      </div>
+
+      <!-- Editor Section -->
+      <div class="rounded-2xl bg-white dark:bg-gray-800 shadow-xl p-6 md:p-8">
+        <BlogEditor />
+      </div>
+    </div>
+  </div>
+</Layout>
