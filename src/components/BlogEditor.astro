@@ -30,13 +30,13 @@ const { client = 'load' } = Astro.props;
       </div>
     </div>
     <div class="flex gap-2">
-      <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+      <button id="ai-assist-btn" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
         <svg class="h-4 w-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
         </svg>
         <span class="text-sm font-medium">AI Assist</span>
       </button>
-      <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all">
+      <button id="save-draft-btn" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
         </svg>
@@ -118,6 +118,74 @@ const { client = 'load' } = Astro.props;
       <p class="text-sm text-purple-700 dark:text-purple-300" id="seo-tip">
         Keep improving!
       </p>
+    </div>
+  </div>
+</div>
+
+<!-- AI Assist Modal -->
+<div id="ai-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden">
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          <svg class="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          AI Writing Assistant
+        </h2>
+        <button id="close-modal" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="p-6 overflow-y-auto max-h-[calc(80vh-140px)]">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            What would you like help with?
+          </label>
+          <textarea
+            id="ai-prompt"
+            rows="3"
+            placeholder="E.g., 'Write an introduction about sustainable living' or 'Improve this paragraph' or 'Generate SEO keywords'"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          ></textarea>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="generate-btn" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium hover:shadow-lg transition-all">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Generate
+          </button>
+        </div>
+
+        <div id="ai-output" class="hidden">
+          <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-purple-900 dark:text-purple-100">AI Suggestion</h3>
+              <button id="copy-suggestion" class="p-2 rounded hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors" title="Copy to clipboard">
+                <svg class="h-4 w-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+            <div id="ai-result" class="prose dark:prose-invert max-w-none text-gray-700 dark:text-gray-300"></div>
+          </div>
+          <button id="insert-suggestion" class="mt-3 w-full px-6 py-3 rounded-lg bg-green-600 text-white font-medium hover:bg-green-700 transition-colors">
+            Insert into Editor
+          </button>
+        </div>
+
+        <div id="ai-loading" class="hidden text-center py-8">
+          <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-200 border-t-purple-600"></div>
+          <p class="mt-4 text-gray-600 dark:text-gray-400">Generating your content...</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -211,6 +279,161 @@ const { client = 'load' } = Astro.props;
       console.log('Auto-saved:', { title, content });
     }
   }, 30000); // Auto-save every 30 seconds
+
+  // AI Assist Modal functionality
+  const aiAssistBtn = document.getElementById('ai-assist-btn');
+  const aiModal = document.getElementById('ai-modal');
+  const closeModal = document.getElementById('close-modal');
+  const generateBtn = document.getElementById('generate-btn');
+  const aiPrompt = document.getElementById('ai-prompt') as HTMLTextAreaElement;
+  const aiOutput = document.getElementById('ai-output');
+  const aiLoading = document.getElementById('ai-loading');
+  const aiResult = document.getElementById('ai-result');
+  const insertSuggestion = document.getElementById('insert-suggestion');
+  const copySuggestion = document.getElementById('copy-suggestion');
+  const saveDraftBtn = document.getElementById('save-draft-btn');
+
+  // Open modal
+  aiAssistBtn?.addEventListener('click', () => {
+    aiModal?.classList.remove('hidden');
+    aiPrompt?.focus();
+  });
+
+  // Close modal
+  closeModal?.addEventListener('click', () => {
+    aiModal?.classList.add('hidden');
+  });
+
+  // Close on outside click
+  aiModal?.addEventListener('click', (e) => {
+    if (e.target === aiModal) {
+      aiModal.classList.add('hidden');
+    }
+  });
+
+  // Generate AI content
+  generateBtn?.addEventListener('click', async () => {
+    const prompt = aiPrompt?.value.trim();
+    if (!prompt) return;
+
+    // Show loading state
+    aiOutput?.classList.add('hidden');
+    aiLoading?.classList.remove('hidden');
+
+    try {
+      // Simulate AI generation (replace with actual AI API call)
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Mock AI suggestions based on prompt keywords
+      let suggestion = '';
+      const lowerPrompt = prompt.toLowerCase();
+
+      if (lowerPrompt.includes('introduction') || lowerPrompt.includes('intro')) {
+        suggestion = `<p>In today's rapidly evolving digital landscape, understanding the nuances of modern content creation has become more crucial than ever. This comprehensive guide will walk you through the essential strategies and best practices that can transform your writing from ordinary to extraordinary.</p>
+
+<p>Whether you're a seasoned blogger or just starting your content creation journey, the principles we'll explore here will help you craft compelling narratives that resonate with your audience and drive meaningful engagement.</p>`;
+      } else if (lowerPrompt.includes('seo') || lowerPrompt.includes('keyword')) {
+        suggestion = `<p><strong>Recommended SEO Keywords:</strong></p>
+<ul>
+  <li>Long-tail keywords: Highly specific search phrases with lower competition</li>
+  <li>LSI keywords: Semantically related terms that support your main topic</li>
+  <li>Question-based keywords: "How to", "What is", "Best ways to"</li>
+  <li>Location-based keywords: Geographic modifiers for local SEO</li>
+</ul>
+
+<p><strong>Quick Tips:</strong> Use keywords naturally in your title, first paragraph, headings, and throughout the content. Aim for 1-2% keyword density.</p>`;
+      } else if (lowerPrompt.includes('conclusion')) {
+        suggestion = `<p>As we've explored throughout this article, the key to success lies in consistent application of these principles and a willingness to adapt to changing trends. Remember that quality content is always at the heart of effective communication.</p>
+
+<p>Take what you've learned here and start implementing these strategies today. Your audience is waiting for the valuable insights only you can provide. Ready to take the next step? Start writing and watch your impact grow.</p>`;
+      } else {
+        suggestion = `<p>Here's a suggestion based on your request: "${prompt}"</p>
+
+<p>Great content starts with understanding your audience's needs and pain points. By addressing these directly and providing actionable solutions, you create value that keeps readers engaged and coming back for more.</p>
+
+<p>Consider structuring your ideas with clear headings, bullet points for easy scanning, and concrete examples that illustrate your points. This approach makes your content both informative and accessible.</p>`;
+      }
+
+      // Display result
+      if (aiResult) aiResult.innerHTML = suggestion;
+      aiLoading?.classList.add('hidden');
+      aiOutput?.classList.remove('hidden');
+
+    } catch (error) {
+      console.error('AI generation error:', error);
+      if (aiResult) aiResult.innerHTML = '<p class="text-red-600">Failed to generate content. Please try again.</p>';
+      aiLoading?.classList.add('hidden');
+      aiOutput?.classList.remove('hidden');
+    }
+  });
+
+  // Insert suggestion into editor
+  insertSuggestion?.addEventListener('click', () => {
+    if (editor && aiResult) {
+      const selection = window.getSelection();
+      if (selection && selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0);
+        range.deleteContents();
+        const div = document.createElement('div');
+        div.innerHTML = aiResult.innerHTML;
+        range.insertNode(div);
+      } else {
+        editor.innerHTML += aiResult.innerHTML;
+      }
+      updateStats();
+      aiModal?.classList.add('hidden');
+    }
+  });
+
+  // Copy suggestion to clipboard
+  copySuggestion?.addEventListener('click', async () => {
+    if (aiResult) {
+      try {
+        await navigator.clipboard.writeText(aiResult.textContent || '');
+        const originalHTML = copySuggestion.innerHTML;
+        copySuggestion.innerHTML = '<span class="text-green-600">✓ Copied!</span>';
+        setTimeout(() => {
+          if (copySuggestion) copySuggestion.innerHTML = originalHTML;
+        }, 2000);
+      } catch (error) {
+        console.error('Copy failed:', error);
+      }
+    }
+  });
+
+  // Save draft functionality
+  saveDraftBtn?.addEventListener('click', () => {
+    const title = titleInput?.value || 'Untitled';
+    const content = editor?.innerHTML || '';
+    
+    // Save to localStorage
+    const draft = {
+      title,
+      content,
+      timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('blog-draft', JSON.stringify(draft));
+    
+    // Show confirmation
+    const originalHTML = saveDraftBtn.innerHTML;
+    saveDraftBtn.innerHTML = '<span class="flex items-center gap-2"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Saved!</span>';
+    
+    setTimeout(() => {
+      if (saveDraftBtn) saveDraftBtn.innerHTML = originalHTML;
+    }, 2000);
+  });
+
+  // Load draft on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('blog-draft');
+    if (saved && confirm('Load your saved draft?')) {
+      const draft = JSON.parse(saved);
+      if (titleInput) titleInput.value = draft.title;
+      if (editor) editor.innerHTML = draft.content;
+      updateStats();
+    }
+  });
 </script>
 
 <style>
